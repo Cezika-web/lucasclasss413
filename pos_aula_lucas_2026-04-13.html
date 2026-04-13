@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Lucas — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Tag questions, entonação e confirmação de informação</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Lucas &nbsp;•&nbsp;
+            <strong>Data:</strong> 04/13/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Aula com foco em tag questions, diferença entre confirmar informação e induzir concordância, além de prática de entonação e revisão de auxiliares.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, o foco principal foi <strong>tag questions</strong>, com bastante atenção não só à estrutura gramatical, mas principalmente à <strong>entonação</strong> e ao efeito comunicativo que ela causa. O professor explicou que a mesma tag question pode transmitir intenções diferentes dependendo do tom de voz: em alguns casos, você quer <strong>confirmar uma informação</strong> ou pedir a opinião da pessoa; em outros, você quer <strong>induzir o ouvinte a concordar com você</strong>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Antes da prática mais técnica, ainda houve um momento inicial de conversa sobre rotina, trabalho, estudos e sobre como você vem usando e lendo os pós-aulas. Também apareceu uma reflexão importante sobre o seu processo de aprendizagem, com o professor reforçando que o avanço depende muito de <strong>estudo contínuo</strong>, repetição e prática ativa. A ideia foi te lembrar de que não adianta se comparar com o tempo dos outros, porque o processo é longo e exige constância.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Na parte gramatical, o professor retomou a lógica da formação das tags: se a sentença principal é afirmativa, a tag tende a ficar negativa; se a sentença principal é negativa, a tag tende a ficar positiva. Também foi reforçado que, quando a frase usa <strong>verbo be</strong>, a tag repete o verbo be; quando usa <strong>modal</strong>, a tag repete o modal; e quando está no <strong>presente ou passado simples</strong>, entra o auxiliar correspondente, como <em>do / does / did</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Um ponto importante da aula foi revisar casos que costumam gerar confusão, como <strong>will / won’t</strong> no futuro e a forma irregular <strong>aren’t I?</strong>. O professor explicou que <em>won’t</em> é apenas a contração de <em>will not</em>, e não uma forma de passado. Também explicou que, embora a lógica parecesse apontar para outra forma, em inglês a estrutura consagrada na tag question com <em>I am</em> é <em>aren’t I?</em>.
+            </p>
+            <p style="margin:0;">
+              Na parte final, vocês praticaram frases completas com entonação, comparando situações em que a voz sobe e situações em que ela desce. Você treinou sentenças com <em>aren’t you</em>, <em>does she</em>, <em>won’t he</em>, <em>did they</em> e <em>do we</em>, sempre tentando alinhar a forma gramatical correta com a intenção real da fala. O professor também adiantou que a próxima aula de conversação deve usar temas como <em>might</em>, <em>must</em>, <em>may</em> e as próprias tag questions em contexto, para transformar a gramática estudada em uso real.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>tag question</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) pergunta curta no final da frase</em><br>
+                <small>You are taking the train, aren’t you?</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>intonation</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) entonação</em><br>
+                <small>Your intonation changes the meaning.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Gramática e estrutura</h3>
+            <ul>
+              <li><strong>tag question</strong> – pergunta curta no final da frase</li>
+              <li><strong>intonation</strong> – entonação</li>
+              <li><strong>confirm information</strong> – confirmar uma informação</li>
+              <li><strong>ask for an opinion</strong> – pedir a opinião de alguém</li>
+              <li><strong>induce agreement</strong> – induzir concordância</li>
+              <li><strong>affirmative sentence</strong> – frase afirmativa</li>
+              <li><strong>negative sentence</strong> – frase negativa</li>
+              <li><strong>auxiliary</strong> – auxiliar</li>
+              <li><strong>modal</strong> – verbo modal</li>
+              <li><strong>future</strong> – futuro</li>
+              <li><strong>present</strong> – presente</li>
+              <li><strong>past</strong> – passado</li>
+            </ul>
+
+            <h3>Auxiliares e formas trabalhadas</h3>
+            <ul>
+              <li><strong>do / does / did</strong> – auxiliares do presente e passado</li>
+              <li><strong>will / won’t</strong> – futuro / contração de will not</li>
+              <li><strong>wasn’t</strong> – contração de was not</li>
+              <li><strong>aren’t I?</strong> – forma usada com “I am” em tag question</li>
+              <li><strong>isn’t it?</strong> – não é?</li>
+              <li><strong>wasn’t it?</strong> – não foi?</li>
+              <li><strong>don’t they?</strong> – não usam?</li>
+              <li><strong>does she?</strong> – ela tem / faz?</li>
+              <li><strong>won’t he?</strong> – ele não vai?</li>
+              <li><strong>did they?</strong> – eles não...?</li>
+              <li><strong>do we?</strong> – nós não...?</li>
+              <li><strong>aren’t you?</strong> – não é / não está você?</li>
+            </ul>
+
+            <h3>Frases e vocabulário da prática</h3>
+            <ul>
+              <li><strong>take the train</strong> – pegar o trem</li>
+              <li><strong>make lunch</strong> – fazer almoço / lanche</li>
+              <li><strong>have class</strong> – ter aula</li>
+              <li><strong>buy milk</strong> – comprar leite</li>
+              <li><strong>want coffee</strong> – querer café</li>
+              <li><strong>great English</strong> – ótimo inglês</li>
+              <li><strong>pass this test</strong> – passar nesta prova</li>
+              <li><strong>be late for the play</strong> – chegar atrasado para a peça</li>
+              <li><strong>breakfast</strong> – café da manhã</li>
+            </ul>
+
+            <h3>Outras palavras que apareceram</h3>
+            <ul>
+              <li><strong>insurance company</strong> – seguradora</li>
+              <li><strong>study</strong> – estudar</li>
+              <li><strong>university</strong> – universidade</li>
+              <li><strong>semester</strong> – semestre</li>
+              <li><strong>fluent</strong> – fluente</li>
+              <li><strong>patient / patience</strong> – paciente / paciência</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>You are taking the train, aren’t you?</li>
+              <li>She isn’t going to make lunch today, is she?</li>
+              <li>We don’t have class next Sunday, do we?</li>
+              <li>Sam will be late for the play, won’t he?</li>
+              <li>I am going to pass this test, aren’t I?</li>
+              <li>There aren’t any eggs for breakfast, are there?</li>
+              <li>They didn’t want coffee, did they?</li>
+              <li>Martha speaks great English, doesn’t she?</li>
+              <li>She doesn’t have to buy milk, does she?</li>
+              <li>That meeting was great, wasn’t it?</li>
+              <li>It’s a beautiful day for a walk, isn’t it?</li>
+              <li>People use first names here, don’t they?</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Will x won’t x wasn’t:</strong> houve uma correção importante quando apareceu confusão entre <em>won’t</em> e formas de passado. O professor reforçou que <strong>won’t = will not</strong>, então continua sendo futuro.</li>
+              <li><strong>Verbo be, modal e auxiliar:</strong> o professor retomou a regra central das tag questions. Se a frase usa <em>be</em>, a tag repete <em>be</em>; se usa modal, a tag repete o modal; se está no simple present ou simple past, entra <em>do / does / did</em>.</li>
+              <li><strong>Aren’t I?</strong> apareceu como um ponto especial. Mesmo que pareça estranho pela lógica, a forma que se usa na prática é <strong>aren’t I?</strong>.</li>
+              <li><strong>Do we? x don’t we?</strong> o professor corrigiu a necessidade de inverter a polaridade da tag em relação à frase principal. Se a frase já está negativa, a tag precisa ir para o positivo, e vice-versa.</li>
+              <li><strong>Entonação alta x entonação baixa:</strong> essa foi a correção mais importante da aula. Subir a entonação tende a indicar confirmação de informação ou pedido de opinião. Baixar a entonação tende a sugerir que você já espera concordância do ouvinte.</li>
+              <li><strong>Foco da entonação:</strong> o professor chamou atenção para o fato de que você estava colocando muito peso no <strong>pronome</strong> da tag, quando o mais importante era destacar melhor o <strong>auxiliar ou modal</strong>, como em <em>does she</em>, <em>did they</em>, <em>won’t he</em>.</li>
+              <li><strong>Construção completa da sentença:</strong> em alguns momentos, o professor pediu que você voltasse e dissesse a frase inteira, não só a tag, para que a entonação fizesse sentido dentro do contexto.</li>
+              <li><strong>Intenção antes da forma:</strong> outro ponto importante foi perceber que a tag question não depende só da gramática. Primeiro você precisa decidir: quero confirmar, pedir opinião ou induzir concordância? Só depois ajustar a entonação.</li>
+              <li><strong>Prática oral:</strong> o professor comentou que escrever e identificar a regra parece mais fácil, mas falar com a entonação certa é a parte mais difícil. Por isso a repetição oral vai ser essencial.</li>
+              <li><strong>Uso real da gramática:</strong> no fim da aula, ficou reforçado que o objetivo não é decorar a regra isoladamente, mas conseguir usar <em>tag questions</em>, <em>might</em>, <em>must</em> e <em>may</em> dentro de conversas reais.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <a
+              class="media-btn"
+              href="https://youtu.be/rWmuG9V6jUY"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">71%</span></td>
+                <td class="talk-time">~43 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Lucas</span></td>
+                <td><span class="talk-percent">29%</span></td>
+                <td class="talk-time">~17 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
